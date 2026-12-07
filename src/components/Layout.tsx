@@ -105,7 +105,10 @@ function Footer() {
 
 export default function Layout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  // Con llaves: en Chrome reciente scrollTo devuelve una Promise y React la tomaría como cleanup.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <div className="flex min-h-screen flex-col">
