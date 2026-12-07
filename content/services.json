@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "proyecto-ingenieria",
+    "icon": "blueprint",
+    "title": "Proyecto e ingeniería",
+    "summary": "Anteproyecto, cálculo estructural y planos ejecutivos para plantas industriales y agroindustriales.",
+    "items": ["Relevamiento y estudio de factibilidad", "Cálculo y diseño estructural", "Planos ejecutivos y memoria técnica", "Cómputo y presupuesto"]
+  },
+  {
+    "slug": "direccion-de-obra",
+    "icon": "helmet",
+    "title": "Dirección y supervisión de obra",
+    "summary": "Control técnico en obra para asegurar calidad, seguridad y cumplimiento del cronograma.",
+    "items": ["Dirección técnica", "Control de calidad de materiales", "Seguimiento de avance y certificaciones", "Coordinación de subcontratos"]
+  },
+  {
+    "slug": "gerenciamiento",
+    "icon": "chart",
+    "title": "Gerenciamiento de proyectos",
+    "summary": "Gestión integral de proyectos de gran escala: alcance, costos, plazos y riesgos en un solo responsable.",
+    "items": ["Planificación y cronograma", "Gestión de compras y proveedores", "Control de costos", "Reportes periódicos al cliente"]
+  },
+  {
+    "slug": "construccion-montaje",
+    "icon": "silo",
+    "title": "Construcción y montaje",
+    "summary": "Ejecución de silos, plantas de acopio, galpones y plantas de ración, llave en mano.",
+    "items": ["Obra civil y fundaciones", "Montaje de silos y estructuras metálicas", "Galpones y naves industriales", "Instalaciones de transporte de granos"]
+  },
+  {
+    "slug": "tramites",
+    "icon": "document",
+    "title": "Trámites y habilitaciones",
+    "summary": "Gestión de permisos y habilitaciones ante organismos públicos e intendencias.",
+    "items": ["Permisos de construcción", "Habilitaciones de bomberos", "Gestiones ambientales", "Presentaciones ante intendencias"]
+  },
+  {
+    "slug": "asesoramiento",
+    "icon": "chat",
+    "title": "Asesoramiento técnico",
+    "summary": "Diagnóstico de instalaciones existentes y recomendaciones para ampliar, mejorar o reacondicionar.",
+    "items": ["Inspección de estructuras", "Estudios de ampliación", "Optimización de procesos de acopio", "Peritajes técnicos"]
+  }
+]

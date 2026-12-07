@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #0e1114;
+  --color-ink-900: #161b20;
+  --color-ink-800: #222a31;
+  --color-ink-700: #33404a;
+  --color-steel-100: #eef1f3;
+  --color-steel-200: #dde3e7;
+  --color-steel-400: #9aa7b1;
+  --color-steel-500: #6f7d88;
+  --color-wheat-300: #f4cf7a;
+  --color-wheat-400: #eeb84a;
+  --color-wheat-500: #d99a1e;
+  --color-wheat-600: #b47b10;
+  --color-field-600: #2f5d3a;
+  --color-field-700: #244a2e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink-900 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility eyebrow {
+  @apply font-display text-sm font-semibold uppercase tracking-[0.2em] text-wheat-500;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 font-display text-lg font-semibold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wheat-500;
+}
+
+@utility btn-primary {
+  @apply btn bg-wheat-500 text-ink-950 hover:bg-wheat-400;
+}
+
+@utility btn-ghost {
+  @apply btn border border-white/40 text-white hover:border-white hover:bg-white/10;
+}
+
+@utility btn-dark {
+  @apply btn bg-ink-900 text-white hover:bg-ink-800;
+}
