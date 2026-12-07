@@ -1,73 +1,50 @@
-# Cedres – Proyectos & Obras (frontend)
+# Cedres – sitio web
 
-Sitio web de Cedres hecho con **React + Vite + Tailwind CSS v4**. Todo el contenido es estático y vive en la carpeta `content/`: no hay base de datos ni CMS.
-
-## Desarrollo
+React + Vite + Tailwind CSS v4. Todo el contenido es estático y vive en `content/`. Al hacer push, Vercel vuelve a construir y publicar el sitio.
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # genera dist/
-npm run preview  # sirve dist/
+npm run build
 ```
 
-## Cómo editar el contenido
+## Dónde está cada cosa
 
-| Qué | Dónde |
+| Contenido | Archivo |
 | --- | --- |
-| Datos de la empresa, textos de inicio, estadísticas, valores, contacto, redes | `content/site.json` |
-| Servicios | `content/services.json` |
-| Proyectos / obras | `content/proyectos/*.md` (un archivo por obra) |
-| Novedades / blog | `content/novedades/*.md` (un archivo por publicación) |
-| Imágenes | `public/images/` (se referencian como `/images/archivo.jpg`) |
+| Dirección, email, carrusel de la portada | `content/site.json` |
+| Secciones (Plantas de Silos, Naves Industriales, Infraestructura, Mediana Escala): título, texto e imagen | `content/secciones.json` |
+| Servicios | `content/servicios.json` |
+| Proyectos (uno por archivo) | `content/proyectos/*.md` |
+| Novedades (una por archivo) | `content/novedades/*.md` |
+| Página "Quienes Somos" | `content/paginas/quienes-somos.md` |
+| Imágenes | `public/images/...` (se usan como `/images/...`) |
 
-### Nueva publicación
+Los archivos que empiezan con `_` son plantillas y no se publican.
 
-Crear `content/novedades/2026-12-01-titulo-corto.md`. El nombre del archivo (sin `.md`) es la URL: `/novedades/2026-12-01-titulo-corto`.
+### Agregar un proyecto
 
-```md
----
-title: Título de la publicación
-date: 2026-12-01
-author: Equipo Cedres
-tags: [obras, silos]
-cover: /images/mi-foto.jpg   # opcional; sin foto se dibuja una ilustración
-excerpt: Resumen corto que aparece en las tarjetas.
----
+Copiar `content/proyectos/_plantilla.md` con un nombre nuevo, por ejemplo `nave-ejemplo.md` (la URL será `/proyectos/nave-ejemplo`). Campos:
 
-Texto en **Markdown**: títulos (`##`), listas, enlaces, imágenes, etc.
-```
+- `seccion`: `plantas-de-silos`, `naves-industriales`, `infraestructura` o `mediana-escala`
+- `ubicacion`, `superficie`, `cliente`, `tipologia`, `categoria`, `anio`: los que estén vacíos no se muestran
+- `imagen`: ruta dentro de `public/`, por ejemplo `/images/proyectos/nave-ejemplo.webp`
+- `destacado: true`: aparece en "Proyectos destacados" de la portada (se muestran 3)
+- `orden`: posición dentro de la sección
+- Debajo del bloque `---` va la descripción en Markdown. Se ve en "+ ampliar proyecto".
 
-### Nuevo proyecto
+### Agregar una novedad
 
-Crear `content/proyectos/nombre-de-la-obra.md`:
+Copiar `content/novedades/_plantilla.md` como `AAAA-MM-DD-titulo.md` y completar `titulo`, `fecha`, `resumen` e `imagen` (opcional).
 
-```md
----
-title: Planta de acopio de granos
-client: Nombre del cliente        # opcional
-location: Dolores
-department: Soriano
-category: Plantas de acopio       # define los filtros de /proyectos
-year: 2024
-featured: true                    # true = aparece en la portada
-cover: /images/planta-dolores.jpg # opcional
-excerpt: Resumen corto.
----
+### Quienes Somos
 
-Descripción en Markdown.
-```
+Tiene `borrador: true`, así que la página y su enlace están ocultos. Escribir el texto debajo del `---` y cambiar a `borrador: false`.
 
-Después de agregar o editar archivos: commit + push. Vercel vuelve a construir y publicar solo.
+## Origen del contenido actual
 
-## Formulario de contacto
+Textos, datos e imágenes copiados de capturas de pantalla de cedres.com.uy. No hay contenido inventado. Lo que no se podía leer quedó vacío:
 
-El sitio es 100% estático: el formulario abre el cliente de correo con la consulta ya armada (`mailto:`). Para recibir los envíos directo por email sin backend propio, conectar un servicio como Formspree o Web3Forms en `src/pages/Contacto.tsx`.
-
-## Deploy
-
-`vercel.json` ya está configurado (build `npm run build`, salida `dist/`, rewrite SPA para que las URLs internas funcionen al recargar).
-
-## Contenido de ejemplo
-
-Los textos, teléfonos, estadísticas, proyectos y novedades actuales son **de ejemplo**: reemplazarlos por los datos reales antes de publicar.
+- **Naves Industriales y Mediana Escala:** las capturas eran de baja resolución. Solo se cargaron proyectos cuyo nombre se leía con seguridad, sin imagen y con pocos datos.
+- **Imágenes:** son recortes de las capturas, así que tienen baja resolución. Conviene reemplazarlas por los originales.
+- **Descripciones de proyectos:** en las capturas aparecían cortadas, por eso no se cargaron.

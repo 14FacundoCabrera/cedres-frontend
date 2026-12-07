@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "plantas-de-silos",
+    "titulo": "Plantas de Silos",
+    "descripcion": "Optimizamos proyectos de plantas de silo mediante un acompañamiento técnico integral, desde el cálculo de la obra civil hasta la supervisión, articulando el proyecto con la etapa ejecutiva a través de herramientas BIM para anticipar interferencias y minimizar errores.",
+    "imagen": "/images/secciones/plantas-de-silos.webp",
+    "imagenTitulo": "Obra Civil Plantas de Silos"
+  },
+  {
+    "slug": "naves-industriales",
+    "titulo": "Naves Industriales",
+    "descripcion": "Diseñamos y calculamos naves industriales de acero, enfocándonos en la optimización de recursos y la eficiencia estructural. Incorporamos herramientas BIM para el desarrollo, coordinación y modelado, generando documentación precisa tanto para fabricación como para montaje.",
+    "imagen": "",
+    "imagenTitulo": "Diseño y Cálculo Naves Industriales"
+  },
+  {
+    "slug": "infraestructura",
+    "titulo": "Infraestructura",
+    "descripcion": "Diseñamos y desarrollamos proyectos de infraestructura orientada al crecimiento planificado de las ciudades, trabajando de forma coordinada y articulada con diferentes entidades.",
+    "imagen": "/images/secciones/infraestructura.webp",
+    "imagenTitulo": "Infraestructura"
+  },
+  {
+    "slug": "mediana-escala",
+    "titulo": "Mediana Escala",
+    "descripcion": "Diseñamos y calculamos estructuras adaptadas al proyecto arquitectónico, incorporando herramientas BIM para la coordinación, el modelado y la generación de documentación precisa para cada obra.",
+    "imagen": "",
+    "imagenTitulo": "Diseño y cálculo Mediana Escala"
+  }
+]

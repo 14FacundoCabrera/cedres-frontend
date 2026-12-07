@@ -1,118 +1,133 @@
 import { parse as parseYaml } from 'yaml'
 import { marked } from 'marked'
 import siteData from '../../content/site.json'
-import servicesData from '../../content/services.json'
+import seccionesData from '../../content/secciones.json'
+import serviciosData from '../../content/servicios.json'
 
 /**
- * Contenido estático.
- * - content/site.json        datos generales de la empresa
- * - content/services.json    servicios
- * - content/proyectos/*.md   un archivo por obra
- * - content/novedades/*.md   un archivo por publicación
- * Vite empaqueta todos los archivos en build: agregar un .md y hacer deploy alcanza.
+ * Todo el contenido vive en /content y se empaqueta en el build.
+ * Archivos .md que empiezan con "_" (plantillas) se ignoran.
  */
 
 export type Site = typeof siteData
-export type Service = (typeof servicesData)[number]
+export type Seccion = (typeof seccionesData)[number]
+export interface Servicio {
+  titulo: string
+  imagen: string
+  texto: string
+  listaTitulo?: string
+  lista?: string[]
+}
 
 export const site: Site = siteData
-export const services: Service[] = servicesData
+export const secciones: Seccion[] = seccionesData
+export const servicios: Servicio[] = serviciosData
 
-export interface Project {
+export interface Proyecto {
   slug: string
-  title: string
-  client?: string
-  location: string
-  department: string
-  category: string
-  year: number
-  featured: boolean
-  cover?: string
-  excerpt: string
+  titulo: string
+  seccion: string
+  ubicacion?: string
+  superficie?: string
+  cliente?: string
+  tipologia?: string
+  categoria?: string
+  anio?: string
+  imagen?: string
+  destacado: boolean
+  orden: number
   html: string
 }
 
-export interface Post {
+export interface Novedad {
   slug: string
-  title: string
-  date: string
-  author?: string
-  tags: string[]
-  cover?: string
-  excerpt: string
+  titulo: string
+  fecha: string
+  imagen?: string
+  resumen?: string
+  html: string
+}
+
+export interface Pagina {
+  slug: string
+  titulo: string
+  borrador: boolean
   html: string
 }
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/
 
-function parseMarkdown(raw: string): { data: Record<string, unknown>; html: string } {
+function parseMarkdown(raw: string) {
   const match = raw.match(FRONTMATTER)
-  const data = match ? ((parseYaml(match[1]) as Record<string, unknown>) ?? {}) : {}
-  const body = match ? match[2] : raw
-  return { data, html: marked.parse(body, { async: false }) }
+  const data = (match ? parseYaml(match[1]) : null) as Record<string, unknown> | null
+  const body = (match ? match[2] : raw).trim()
+  return { data: data ?? {}, html: body ? marked.parse(body, { async: false }) : '' }
 }
 
-function slugFromPath(path: string): string {
-  return path.split('/').pop()!.replace(/\.md$/, '')
+function load(files: Record<string, string>) {
+  return Object.entries(files)
+    .map(([path, raw]) => ({ slug: path.split('/').pop()!.replace(/\.md$/, ''), ...parseMarkdown(raw) }))
+    .filter((f) => !f.slug.startsWith('_'))
 }
 
-const str = (v: unknown, fallback = '') => (v == null ? fallback : String(v))
+/** Texto opcional: vacío o ausente => undefined. */
+const opt = (v: unknown) => (v == null || String(v).trim() === '' ? undefined : String(v).trim())
 
-const projectFiles = import.meta.glob('/content/proyectos/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>
+const proyectoFiles = import.meta.glob('/content/proyectos/*.md', { query: '?raw', import: 'default', eager: true })
+const novedadFiles = import.meta.glob('/content/novedades/*.md', { query: '?raw', import: 'default', eager: true })
+const paginaFiles = import.meta.glob('/content/paginas/*.md', { query: '?raw', import: 'default', eager: true })
 
-const postFiles = import.meta.glob('/content/novedades/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>
+export const proyectos: Proyecto[] = load(proyectoFiles as Record<string, string>)
+  .map(({ slug, data, html }) => ({
+    slug,
+    titulo: opt(data.titulo) ?? slug,
+    seccion: opt(data.seccion) ?? '',
+    ubicacion: opt(data.ubicacion),
+    superficie: opt(data.superficie),
+    cliente: opt(data.cliente),
+    tipologia: opt(data.tipologia),
+    categoria: opt(data.categoria),
+    anio: opt(data.anio),
+    imagen: opt(data.imagen),
+    destacado: data.destacado === true,
+    orden: Number(data.orden) || 999,
+    html,
+  }))
+  .sort((a, b) => a.orden - b.orden || a.titulo.localeCompare(b.titulo))
 
-export const projects: Project[] = Object.entries(projectFiles)
-  .map(([path, raw]) => {
-    const { data, html } = parseMarkdown(raw)
-    return {
-      slug: slugFromPath(path),
-      title: str(data.title, slugFromPath(path)),
-      client: data.client ? str(data.client) : undefined,
-      location: str(data.location),
-      department: str(data.department),
-      category: str(data.category, 'Otros'),
-      year: Number(data.year) || 0,
-      featured: Boolean(data.featured),
-      cover: data.cover ? str(data.cover) : undefined,
-      excerpt: str(data.excerpt),
-      html,
-    }
-  })
-  .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title))
+export const novedades: Novedad[] = load(novedadFiles as Record<string, string>)
+  .map(({ slug, data, html }) => ({
+    slug,
+    titulo: opt(data.titulo) ?? slug,
+    fecha: (opt(data.fecha) ?? slug.match(/^\d{4}-\d{2}-\d{2}/)?.[0] ?? '').slice(0, 10),
+    imagen: opt(data.imagen),
+    resumen: opt(data.resumen),
+    html,
+  }))
+  .sort((a, b) => b.fecha.localeCompare(a.fecha))
 
-export const posts: Post[] = Object.entries(postFiles)
-  .map(([path, raw]) => {
-    const { data, html } = parseMarkdown(raw)
-    // Fecha: frontmatter "date" o prefijo YYYY-MM-DD del nombre del archivo.
-    const fromName = slugFromPath(path).match(/^\d{4}-\d{2}-\d{2}/)?.[0] ?? ''
-    const tags = Array.isArray(data.tags) ? data.tags.map((t) => str(t)) : []
-    return {
-      slug: slugFromPath(path),
-      title: str(data.title, slugFromPath(path)),
-      date: str(data.date, fromName).slice(0, 10),
-      author: data.author ? str(data.author) : undefined,
-      tags,
-      cover: data.cover ? str(data.cover) : undefined,
-      excerpt: str(data.excerpt),
-      html,
-    }
-  })
-  .sort((a, b) => b.date.localeCompare(a.date))
+export const paginas: Pagina[] = load(paginaFiles as Record<string, string>).map(({ slug, data, html }) => ({
+  slug,
+  titulo: opt(data.titulo) ?? slug,
+  borrador: data.borrador === true,
+  html,
+}))
 
-export const projectCategories = [...new Set(projects.map((p) => p.category))]
+export const paginaPublicada = (slug: string) => paginas.find((p) => p.slug === slug && !p.borrador)
 
-export function formatDate(iso: string): string {
-  if (!iso) return ''
+export const seccionDe = (slug: string) => secciones.find((s) => s.slug === slug)
+
+export const camposProyecto: [keyof Proyecto, string][] = [
+  ['ubicacion', 'Ubicación'],
+  ['superficie', 'Superficie'],
+  ['cliente', 'Cliente'],
+  ['tipologia', 'Tipología'],
+  ['categoria', 'Categoría'],
+  ['anio', 'Año'],
+]
+
+export function formatFecha(iso: string): string {
   const d = new Date(`${iso}T12:00:00`)
-  if (Number.isNaN(d.getTime())) return iso
+  if (!iso || Number.isNaN(d.getTime())) return iso
   return d.toLocaleDateString('es-UY', { day: 'numeric', month: 'long', year: 'numeric' })
 }

@@ -1,42 +1,12 @@
 {
-  "company": "Cedres",
-  "fullName": "Cedres – Proyectos & Obras",
-  "tagline": "Ingeniería y construcción para la agroindustria",
-  "heroTitle": "Proyectamos y construimos la infraestructura que mueve al agro",
-  "heroText": "Plantas de acopio de granos, silos, galpones y plantas de ración. Acompañamos cada proyecto desde la idea hasta la puesta en marcha, con dirección técnica propia y equipos en obra.",
-  "about": {
-    "title": "Una empresa de Colonia, con obras en todo el país",
-    "paragraphs": [
-      "Cedres nace en Colonia Suiza con un objetivo claro: resolver la infraestructura que necesita la agroindustria uruguaya con soluciones técnicas sólidas y plazos que se cumplen.",
-      "Hoy trabajamos en Colonia, Soriano, Río Negro, Montevideo y otros departamentos, proyectando, gestionando y construyendo plantas de acopio, silos, galpones industriales y plantas de alimento balanceado.",
-      "Combinamos un equipo de ingeniería con capacidad de ejecución en obra. Eso nos permite asumir el proyecto completo y responder por el resultado."
-    ]
-  },
-  "values": [
-    { "title": "Compromiso", "text": "Cumplimos lo que acordamos: alcance, calidad y plazos." },
-    { "title": "Seguridad", "text": "Obras ordenadas, personal capacitado y cumplimiento de la normativa vigente." },
-    { "title": "Cercanía", "text": "Un único interlocutor técnico durante todo el proyecto." },
-    { "title": "Mejora continua", "text": "Incorporamos tecnología y aprendizaje de cada obra a la siguiente." }
-  ],
-  "stats": [
-    { "value": "+10", "label": "años de trayectoria" },
-    { "value": "+80", "label": "obras ejecutadas" },
-    { "value": "8", "label": "departamentos con obras" },
-    { "value": "100%", "label": "dirección técnica propia" }
-  ],
-  "contact": {
-    "address": "Alberto Reisch 640",
-    "city": "Colonia Suiza, Colonia, Uruguay",
-    "phone": "+598 0000 0000",
-    "whatsapp": "59800000000",
-    "email": "info@cedres.com.uy",
-    "adminEmail": "administracion@cedres.com.uy",
-    "hours": "Lunes a viernes de 8:00 a 17:00",
-    "mapQuery": "Alberto Reisch 640, Colonia Suiza, Uruguay"
-  },
-  "social": {
-    "facebook": "",
-    "instagram": "",
-    "linkedin": ""
-  }
+  "nombre": "Cedres",
+  "direccion": "Alberto Reisch 640 Colonia Suiza, Uruguay",
+  "email": "administracion@cedres.com.uy",
+  "slides": [
+    {
+      "titulo": "Modelado y detallamiento estructural BIM",
+      "texto": "Desarrollamos el modelado y detallamiento de estructuras metálicas y de hormigón mediante programas especializados, generando información precisa para fabricación, cómputo y montaje. Optimizamos la coordinación del proyecto y reducimos errores en obra.",
+      "imagen": "/images/slides/modelado-bim.webp"
+    }
+  ]
 }

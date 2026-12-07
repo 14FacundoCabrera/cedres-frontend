@@ -1,197 +1,121 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { site } from '../lib/content'
-import Icon from './Icon'
-import Logo from './Logo'
+import { paginaPublicada, secciones, site } from '../lib/content'
 
-const nav = [
-  { to: '/', label: 'Inicio' },
-  { to: '/empresa', label: 'Empresa' },
-  { to: '/servicios', label: 'Servicios' },
-  { to: '/proyectos', label: 'Proyectos' },
-  { to: '/novedades', label: 'Novedades' },
-  { to: '/contacto', label: 'Contacto' },
-]
+const principal = [...secciones.map((s) => ({ to: `/${s.slug}`, label: s.titulo })), { to: '/servicios', label: 'Servicios' }]
 
 function Header() {
   const { pathname } = useLocation()
-  const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const overHero = pathname === '/' && !scrolled && !open
+  const [abierto, setAbierto] = useState(false)
+  const [ruta, setRuta] = useState(pathname)
+  if (ruta !== pathname) {
+    setRuta(pathname)
+    setAbierto(false)
+  }
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => setOpen(false), [pathname])
+  const secundario = [
+    { to: '/', label: 'Inicio' },
+    ...(paginaPublicada('quienes-somos') ? [{ to: '/quienes-somos', label: 'Quienes Somos' }] : []),
+    { to: '/contacto', label: 'Contacto' },
+  ]
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        overHero ? 'bg-transparent' : 'bg-ink-900/95 shadow-lg backdrop-blur'
-      }`}
-    >
-      <div className="container-page flex h-20 items-center justify-between">
-        <Link to="/" aria-label="Cedres, inicio">
-          <Logo light />
-        </Link>
-
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
-          {nav.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                `px-3 py-2 font-display text-lg font-medium uppercase tracking-wider transition-colors ${
-                  isActive ? 'text-wheat-400' : 'text-white/85 hover:text-white'
-                }`
-              }
-            >
-              {item.label}
+    <header className="sticky top-0 z-50 shadow-md">
+      <div className="bg-cedres-800">
+        <nav className="container-page flex h-8 items-center justify-end gap-4 text-xs font-bold text-white" aria-label="Secundario">
+          {secundario.map((i) => (
+            <NavLink key={i.to} to={i.to} end className={({ isActive }) => (isActive ? 'underline underline-offset-4' : 'hover:underline')}>
+              {i.label}
             </NavLink>
           ))}
-          <Link to="/contacto" className="btn-primary ml-4 !py-2 !text-base">
-            Pedir presupuesto
-          </Link>
         </nav>
-
-        <button
-          type="button"
-          className="text-white lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <Icon name={open ? 'close' : 'menu'} className="size-8" />
-        </button>
       </div>
+      <div className="bg-cedres-600">
+        <div className="container-page flex h-20 items-center justify-between">
+          <Link to="/" aria-label="Cedres, inicio" className="shrink-0">
+            <img src="/images/marca/logo-blanco-sobre-azul.png" alt="cedres" width={220} height={66} className="h-12 w-auto sm:h-14" />
+          </Link>
 
-      {open && (
-        <nav id="mobile-nav" className="border-t border-white/10 bg-ink-900 lg:hidden" aria-label="Principal">
-          <div className="container-page flex flex-col py-4">
-            {nav.map((item) => (
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
+            {principal.map((i) => (
               <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
+                key={i.to}
+                to={i.to}
                 className={({ isActive }) =>
-                  `py-3 font-display text-xl uppercase tracking-wider ${isActive ? 'text-wheat-400' : 'text-white'}`
+                  `rounded px-3 py-2 text-[1.05rem] font-bold transition-colors ${
+                    isActive ? 'bg-white/10 text-white' : 'text-white/85 hover:text-white'
+                  }`
                 }
               >
-                {item.label}
+                {i.label}
               </NavLink>
             ))}
-          </div>
-        </nav>
-      )}
+          </nav>
+
+          <button
+            type="button"
+            className="rounded p-2 text-white lg:hidden"
+            aria-expanded={abierto}
+            aria-controls="menu-movil"
+            aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
+            onClick={() => setAbierto((a) => !a)}
+          >
+            <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+              {abierto ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
+
+        {abierto && (
+          <nav id="menu-movil" className="border-t border-white/15 lg:hidden" aria-label="Principal">
+            <div className="container-page flex flex-col py-3">
+              {principal.map((i) => (
+                <NavLink
+                  key={i.to}
+                  to={i.to}
+                  className={({ isActive }) => `py-3 text-lg font-bold ${isActive ? 'text-white' : 'text-white/80'}`}
+                >
+                  {i.label}
+                </NavLink>
+              ))}
+            </div>
+          </nav>
+        )}
+      </div>
     </header>
   )
 }
 
 function Footer() {
-  const { contact } = site
-  const socials = Object.entries(site.social).filter(([, url]) => url)
   return (
-    <footer className="bg-ink-950 text-steel-400">
-      <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
-        <div className="lg:col-span-2">
-          <Logo light />
-          <p className="mt-5 max-w-sm">{site.tagline}. Proyecto, dirección y construcción de obras para la agroindustria en todo Uruguay.</p>
-          {socials.length > 0 && (
-            <ul className="mt-6 flex gap-4">
-              {socials.map(([name, url]) => (
-                <li key={name}>
-                  <a href={url} target="_blank" rel="noreferrer" className="capitalize hover:text-white">
-                    {name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div>
-          <h2 className="font-display text-lg font-semibold uppercase tracking-wider text-white">Secciones</h2>
-          <ul className="mt-4 space-y-2">
-            {nav.slice(1).map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} className="hover:text-white">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="font-display text-lg font-semibold uppercase tracking-wider text-white">Contacto</h2>
-          <ul className="mt-4 space-y-3">
-            <li className="flex gap-3">
-              <Icon name="pin" className="size-5 shrink-0 text-wheat-500" />
-              <span>
-                {contact.address}
-                <br />
-                {contact.city}
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <Icon name="phone" className="size-5 shrink-0 text-wheat-500" />
-              <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="hover:text-white">
-                {contact.phone}
-              </a>
-            </li>
-            <li className="flex gap-3">
-              <Icon name="mail" className="size-5 shrink-0 text-wheat-500" />
-              <a href={`mailto:${contact.email}`} className="break-all hover:text-white">
-                {contact.email}
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-6 text-sm sm:flex-row sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {site.fullName}
-          </p>
-          <p>{contact.city}</p>
-        </div>
+    <footer className="bg-gris-50">
+      <div className="container-page flex items-center gap-4 py-12 text-sm text-gris-500">
+        <img src="/images/marca/isotipo.png" alt="" width={52} height={49} className="size-11" />
+        <address className="not-italic leading-relaxed">
+          {site.direccion}
+          <br />
+          <a href={`mailto:${site.email}`} className="hover:text-cedres-600">
+            {site.email}
+          </a>
+        </address>
       </div>
     </footer>
   )
 }
 
 export default function Layout() {
-  const { pathname, hash } = useLocation()
-  useEffect(() => {
-    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
-    if (target) target.scrollIntoView()
-    else window.scrollTo(0, 0)
-  }, [pathname, hash])
+  const { pathname } = useLocation()
+  useEffect(() => window.scrollTo(0, 0), [pathname])
 
   return (
     <div className="flex min-h-screen flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:p-3">
+      <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:p-3">
         Saltar al contenido
       </a>
       <Header />
-      <main id="main" className="flex-1">
+      <main id="contenido" className="flex-1">
         <Outlet />
       </main>
-      {site.contact.whatsapp && (
-        <a
-          href={`https://wa.me/${site.contact.whatsapp}`}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Escribinos por WhatsApp"
-          className="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-xl transition-transform hover:scale-105"
-        >
-          <Icon name="whatsapp" className="size-7" />
-        </a>
-      )}
       <Footer />
     </div>
   )

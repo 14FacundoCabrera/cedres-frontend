@@ -1,72 +1,32 @@
-import Icon from '../components/Icon'
-import { CtaBand, PageHero, usePageTitle } from '../components/ui'
-import { services } from '../lib/content'
-
-const steps = [
-  { title: 'Relevamiento', text: 'Visitamos el sitio y entendemos la necesidad productiva.' },
-  { title: 'Proyecto', text: 'Ingeniería, presupuesto y cronograma detallados.' },
-  { title: 'Obra', text: 'Ejecución con dirección técnica y control de calidad.' },
-  { title: 'Entrega', text: 'Puesta en marcha, documentación y seguimiento.' },
-]
+import { usePageTitle } from '../components/ui'
+import { servicios } from '../lib/content'
 
 export default function Servicios() {
   usePageTitle('Servicios')
   return (
-    <>
-      <PageHero
-        eyebrow="Servicios"
-        title="Del proyecto a la puesta en marcha"
-        text="Podemos encargarnos de una etapa o del proyecto completo, llave en mano."
-      />
-
-      <section className="py-24">
-        <div className="container-page space-y-6">
-          {services.map((s, i) => (
-            <article
-              key={s.slug}
-              id={s.slug}
-              className="grid scroll-mt-28 gap-8 rounded-sm border border-steel-200 p-8 md:grid-cols-[auto_1fr_1fr] md:p-10"
-            >
-              <div className="flex items-start gap-4 md:flex-col">
-                <span className="grid size-16 place-items-center bg-ink-900 text-wheat-400">
-                  <Icon name={s.icon} className="size-9" />
-                </span>
-                <span className="font-display text-3xl font-bold text-steel-200">0{i + 1}</span>
-              </div>
-              <div>
-                <h2 className="text-3xl font-bold uppercase">{s.title}</h2>
-                <p className="mt-3 text-lg text-steel-500">{s.summary}</p>
-              </div>
-              <ul className="space-y-2.5">
-                {s.items.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <Icon name="check" className="mt-0.5 size-5 shrink-0 text-wheat-500" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+    <section className="bg-cedres-600 text-white">
+      <div className="container-page pb-20 pt-10">
+        <h1 className="border-b border-white/20 pb-4 text-3xl font-bold sm:text-4xl">Servicios</h1>
+        <div className="mt-6 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+          {servicios.map((s) => (
+            <article key={s.titulo}>
+              <img src={s.imagen} alt="" loading="lazy" className="aspect-[370/242] w-full border-b-4 border-white object-cover" />
+              <h2 className="mt-5 text-xl font-bold leading-tight">{s.titulo}</h2>
+              <p className="mt-4 leading-relaxed text-white/90">{s.texto}</p>
+              {s.lista && (
+                <>
+                  {s.listaTitulo && <p className="mt-5 font-bold">{s.listaTitulo}</p>}
+                  <ul className="mt-3 space-y-4 text-white/90">
+                    {s.lista.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="bg-ink-900 py-24 text-white">
-        <div className="container-page">
-          <p className="eyebrow">Metodología</p>
-          <h2 className="mt-3 text-4xl font-bold uppercase sm:text-5xl">Cómo trabajamos</h2>
-          <ol className="mt-14 grid gap-10 md:grid-cols-4">
-            {steps.map((s, i) => (
-              <li key={s.title} className="relative border-t-2 border-wheat-500 pt-6">
-                <span className="font-display text-6xl font-bold text-white/10">{i + 1}</span>
-                <h3 className="mt-2 text-2xl font-bold uppercase">{s.title}</h3>
-                <p className="mt-2 text-steel-400">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <CtaBand title="Pedí tu presupuesto">Respondemos dentro de las 48 horas hábiles.</CtaBand>
-    </>
+      </div>
+    </section>
   )
 }

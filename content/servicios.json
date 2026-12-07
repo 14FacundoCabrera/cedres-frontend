@@ -1,0 +1,37 @@
+[
+  {
+    "titulo": "Dirección y Supervisión de obra",
+    "imagen": "/images/servicios/s1.webp",
+    "texto": "Asumimos la dirección técnica y la supervisión de obra, garantizando una ejecución conforme al proyecto, la normativa vigente y los estándares de calidad. Coordinamos rubros, resolvemos aspectos técnicos en obra y controlamos avances, costos, plazos y especificaciones, informando desvíos y proponiendo ajustes para una toma de decisiones segura."
+  },
+  {
+    "titulo": "Gerenciamiento de Proyectos",
+    "imagen": "/images/servicios/s2.webp",
+    "texto": "Brindamos el gerenciamiento integral de proyectos de gran escala, organizando y coordinando cada etapa del proceso. Acompañamos al cliente en la toma de decisiones estratégicas, optimizando recursos, tiempos y costos, y asegurando una ejecución ordenada y eficiente."
+  },
+  {
+    "titulo": "Tramites Varios",
+    "imagen": "/images/servicios/s3.webp",
+    "texto": "Gestionamos trámites ante diversos organismos públicos, brindando asesoramiento y acompañamiento durante todo el proceso.",
+    "listaTitulo": "Entre ellos:",
+    "lista": [
+      "Inscripción y regularización de obras ante BPS /Intendencias / Caracterizacion Urbana",
+      "Presentación de proyectos ante COMAP"
+    ]
+  },
+  {
+    "titulo": "Consultorías",
+    "imagen": "/images/servicios/s4.webp",
+    "texto": "Brindamos asesoramiento técnico puntual para resolver situaciones específicas en proyectos y obras, ya sean reformas o construcciones nuevas. Acompañamos a arquitectos, autoconstructores y particulares, aportando soluciones claras, viables y ajustadas a cada caso."
+  },
+  {
+    "titulo": "Asistencia Técnica para Empresas Metalúrgicas",
+    "imagen": "/images/servicios/s5.webp",
+    "texto": "Brindamos soporte técnico a empresas metalúrgicas dedicadas a la fabricación y montaje de estructuras de acero. Desarrollamos el cálculo estructural, optimizamos el uso de recursos y acompañamos los procesos de ejecución y montaje, mejorando la eficiencia y la calidad de los resultados."
+  },
+  {
+    "titulo": "Modelado y detallamiento estructural BIM",
+    "imagen": "/images/servicios/s6.webp",
+    "texto": "Desarrollamos el modelado y detallamiento de estructuras metálicas y de hormigón mediante programas especializados, generando información precisa para fabricación, cómputo y montaje. Optimizamos la coordinación del proyecto y reducimos errores en obra."
+  }
+]
