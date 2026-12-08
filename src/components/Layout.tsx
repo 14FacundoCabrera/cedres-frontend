@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { paginaPublicada, secciones, site } from '../lib/content'
+import { novedades, paginaPublicada, secciones, site } from '../lib/content'
+import Revelar from './Revelar'
 
 const principal = [...secciones.map((s) => ({ to: `/${s.slug}`, label: s.titulo })), { to: '/servicios', label: 'Servicios' }]
 
@@ -87,19 +88,107 @@ function Header() {
 }
 
 function Footer() {
+  const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.direccion)}`
+  const empresa = [
+    { to: '/servicios', label: 'Servicios' },
+    ...(paginaPublicada('quienes-somos') ? [{ to: '/quienes-somos', label: 'Quienes Somos' }] : []),
+    ...(novedades.length ? [{ to: '/novedades', label: 'Novedades' }] : []),
+    { to: '/contacto', label: 'Contacto' },
+  ]
+  const titulo = 'text-xs font-bold uppercase tracking-[0.18em] text-cedres-300'
+  const enlace = 'link-subrayado text-white/85 transition-colors hover:text-white'
+
   return (
-    <footer className="bg-gris-50">
-      <div className="container-page flex items-center gap-4 py-12 text-sm text-gris-500">
-        <img src="/images/marca/isotipo.png" alt="" width={52} height={49} className="size-11" />
-        <address className="not-italic leading-relaxed">
-          {site.direccion}
-          <br />
-          <a href={`mailto:${site.email}`} className="hover:text-cedres-600">
-            {site.email}
-          </a>
-        </address>
+    <footer className="relative bg-cedres-600 text-white">
+      {/* franja superior animada */}
+      <div className="h-1 overflow-hidden bg-cedres-800" aria-hidden="true">
+        <div className="franja h-full w-1/3 bg-cedres-300" />
+      </div>
+
+      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+        <Revelar>
+          <Link to="/" aria-label="Cedres, inicio" className="inline-block">
+            <img src="/images/marca/logo-blanco-sobre-azul.png" alt="cedres" width={220} height={66} className="h-12 w-auto" />
+          </Link>
+        </Revelar>
+
+        <Revelar retraso={100}>
+          <h2 className={titulo}>Proyectos</h2>
+          <ul className="mt-4 space-y-2.5">
+            {secciones.map((s) => (
+              <li key={s.slug}>
+                <Link to={`/${s.slug}`} className={enlace}>
+                  {s.titulo}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Revelar>
+
+        <Revelar retraso={200}>
+          <h2 className={titulo}>Empresa</h2>
+          <ul className="mt-4 space-y-2.5">
+            {empresa.map((i) => (
+              <li key={i.to}>
+                <Link to={i.to} className={enlace}>
+                  {i.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Revelar>
+
+        <Revelar retraso={300}>
+          <h2 className={titulo}>Contacto</h2>
+          <address className="mt-4 space-y-3 not-italic">
+            <a href={mapa} target="_blank" rel="noreferrer" className="group flex gap-3 text-white/85 hover:text-white">
+              <IconoPin />
+              <span className="link-subrayado">{site.direccion}</span>
+            </a>
+            <a href={`mailto:${site.email}`} className="group flex gap-3 text-white/85 hover:text-white">
+              <IconoMail />
+              <span className="link-subrayado break-all">{site.email}</span>
+            </a>
+          </address>
+        </Revelar>
+      </div>
+
+      <div className="bg-cedres-800">
+        <div className="container-page flex items-center justify-between gap-4 py-4 text-sm text-white/70">
+          <p>
+            © {new Date().getFullYear()} {site.nombre}
+          </p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="group flex items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 text-white/85 transition-colors hover:border-white hover:text-white"
+          >
+            Volver arriba
+            <svg viewBox="0 0 24 24" className="size-4 transition-transform duration-300 group-hover:-translate-y-1" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 19V5M6 11l6-6 6 6" />
+            </svg>
+          </button>
+        </div>
       </div>
     </footer>
+  )
+}
+
+function IconoPin() {
+  return (
+    <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-cedres-300 transition-transform duration-300 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z" />
+      <circle cx="12" cy="9" r="2.5" />
+    </svg>
+  )
+}
+
+function IconoMail() {
+  return (
+    <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-cedres-300 transition-transform duration-300 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="1" />
+      <path d="M3 7l9 6 9-6" />
+    </svg>
   )
 }
 

@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import Revelar from '../components/Revelar'
 import { CabeceraAzul, Carrusel, FilaProyecto, NovedadesLateral, usePageTitle } from '../components/ui'
 import { proyectos, seccionDe } from '../lib/content'
 import NotFound from './NotFound'
@@ -22,9 +23,9 @@ export default function Seccion() {
           {lista.length ? (
             <ul className="mt-4 space-y-5">
               {lista.map((p) => (
-                <li key={p.slug}>
+                <Revelar as="li" key={p.slug}>
                   <FilaProyecto proyecto={p} />
-                </li>
+                </Revelar>
               ))}
             </ul>
           ) : (

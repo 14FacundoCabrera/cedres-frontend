@@ -39,7 +39,7 @@ export function FichaProyecto({ proyecto, claro = false }: { proyecto: Proyecto;
 /** Tarjeta grande de "Proyectos destacados" (portada). */
 export function TarjetaDestacada({ proyecto }: { proyecto: Proyecto }) {
   return (
-    <Link to={`/proyectos/${proyecto.slug}`} className="group flex flex-col overflow-hidden bg-cedres-700 shadow-md transition hover:shadow-xl">
+    <Link to={`/proyectos/${proyecto.slug}`} className="group flex w-full flex-col overflow-hidden bg-cedres-700 shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="aspect-[515/330] overflow-hidden">
         <ImagenProyecto proyecto={proyecto} className="transition-transform duration-500 group-hover:scale-105" />
       </div>
@@ -118,7 +118,7 @@ export function Carrusel({ slides, compacto = false }: { slides: Slide[]; compac
   return (
     <div>
       <div className="relative overflow-hidden bg-white shadow-lg">
-        <img src={s.imagen} alt={s.titulo} className="block h-auto w-full" />
+        <img key={s.imagen} src={s.imagen} alt={s.titulo} className="animar-aparecer block h-auto w-full" />
         {compacto ? (
           <p className="absolute bottom-2 left-2 right-2 max-w-[75%] bg-white px-4 py-2 text-lg font-bold text-cedres-600 sm:bottom-3">
             {s.titulo}
