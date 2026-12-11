@@ -4,7 +4,7 @@ import {
   CabeceraAzul,
   Carrusel,
   FilaProyecto,
-  NovedadesLateral,
+  // NovedadesLateral,
   usePageTitle,
 } from "../components/ui";
 import { proyectos, seccionDe } from "../lib/content";

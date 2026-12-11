@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import {
   FichaProyecto,
   ImagenProyecto,
-  NovedadesLateral,
+  // NovedadesLateral,
   Prosa,
   usePageTitle,
 } from "../components/ui";
